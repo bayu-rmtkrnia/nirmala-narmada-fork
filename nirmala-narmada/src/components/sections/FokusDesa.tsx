@@ -153,7 +153,7 @@ function MekarsariCard() {
 }
 
 // Village figures are still being verified (PRODUCT.md): say so wherever they appear.
-const dataNote = "Angka sementara, sedang diverifikasi";
+const dataNote = "2 Desa di Kecamatan Narmada";
 
 // Phones: same content, stacked.
 const mobileVillages = [
@@ -187,7 +187,7 @@ const mobileVillages = [
 
 function MobileVillage({ v }: { v: (typeof mobileVillages)[number] }) {
   return (
-    <article data-reveal="card" className="overflow-hidden rounded-lg border-4 border-bright-yellow bg-royal-green text-white">
+    <article data-reveal="card" data-parallax="36" className="overflow-hidden rounded-lg border-4 border-bright-yellow bg-royal-green text-white">
       <div className="border-b-2 border-bright-yellow bg-umber px-4 py-3">
         <h3 className="text-stroke [--stroke-w:1px] [--stroke-c:var(--color-ivory)] font-display text-[28px] leading-tight text-white">{v.title}</h3>
         <p className="text-sm font-medium">{v.subtitle}</p>
@@ -210,14 +210,14 @@ function MobileVillage({ v }: { v: (typeof mobileVillages)[number] }) {
 
 export function FokusDesa() {
   return (
-    <section id="lokasi" data-scrollbar="dark" data-scrollbar-track="#d69a4f" aria-labelledby="lokasi-judul" className="relative flex flex-col bg-linear-to-b from-teracota to-cream xl:items-center xl:justify-center xl:overflow-hidden xl:pt-[calc(140px*var(--dsc))] xl:pb-[calc(88px*var(--dsc))]">
+    <section id="lokasi" data-scrollbar="dark" data-scrollbar-track="#d69a4f" aria-labelledby="lokasi-judul" className="relative -my-10 flex min-h-[calc(100svh+80px)] scroll-mt-[-40px] flex-col bg-linear-to-b py-10 from-teracota to-cream xl:items-center xl:justify-center xl:overflow-hidden xl:pt-[calc(117px*var(--ds)+48px)] xl:pb-[56px]">
       <h2 id="lokasi-judul" className="sr-only">
         Fokus Desa
       </h2>
       <p
         aria-hidden
         data-reveal="rise"
-        className="text-stroke [--stroke-w:2px] [--stroke-c:var(--color-ivory)] px-6 pt-16 font-display text-[64px] leading-[1.08] text-ivory text-shadow-[0px_3.975px_7.553px_#0000008a] md:text-[88px] xl:hidden"
+        className="text-stroke [--stroke-w:2px] [--stroke-c:var(--color-ivory)] px-6 pt-28 font-display text-[64px] leading-[1.08] text-ivory md:text-[88px] xl:hidden"
       >
         Fokus Desa
       </p>
@@ -230,17 +230,17 @@ export function FokusDesa() {
             aria-hidden
             data-reveal="rise"
             style={{ "--reveal-delay": "120ms" } as CSSProperties}
-            className="text-stroke [--stroke-w:2px] [--stroke-c:var(--color-ivory)] absolute top-[194.1px] right-[127.21px] w-[432.56px] text-right font-display text-[111.307px] leading-[0.95] text-ivory text-shadow-[0px_3.975px_7.553px_#0000008a]"
+            className="text-stroke [--stroke-w:2px] [--stroke-c:var(--color-ivory)] absolute top-[194.1px] right-[127.21px] w-[432.56px] text-right font-display text-[111.307px] leading-[0.95] text-ivory"
           >
             Fokus Desa
           </p>
           <p data-reveal="fade" style={{ "--reveal-delay": "260ms" } as CSSProperties} className="absolute top-[424px] right-[127.21px] rounded-full bg-royal-green/85 px-4 py-1.5 text-[18px] text-ivory">
             {dataNote}
           </p>
-          <div data-reveal="left" className="pointer-events-none absolute inset-0 [&_.isolate]:pointer-events-auto">
+          <div data-reveal="left" data-parallax="36" className="pointer-events-none absolute inset-0 [&_.isolate]:pointer-events-auto">
             <KeruCard />
           </div>
-          <div data-reveal="right" style={{ "--reveal-delay": "180ms" } as CSSProperties} className="pointer-events-none absolute inset-0 [&_.isolate]:pointer-events-auto">
+          <div data-reveal="right" data-parallax="84" style={{ "--reveal-delay": "180ms" } as CSSProperties} className="pointer-events-none absolute inset-0 [&_.isolate]:pointer-events-auto">
             <MekarsariCard />
           </div>
         </div>

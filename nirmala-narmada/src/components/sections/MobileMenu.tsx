@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
-import { navLinks } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
 
 // Phones and tablets: the section links behind a menu button, in a sheet under the navbar.
+// On phones it also holds the "Hubungi Kami" button, which has no room in the bar.
 // Closes on a link, on Escape, and on a tap outside.
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -66,6 +68,16 @@ export function MobileMenu() {
             </li>
           ))}
         </ul>
+        <a
+          href={site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+          className="mt-2 flex h-11 items-center justify-center gap-2 rounded-[14px] bg-teracota-deep text-[17px] font-semibold text-ivory transition-colors hover:bg-royal-green md:hidden"
+        >
+          <Image src="/icons/phone.svg" alt="" width={20} height={20} />
+          Hubungi Kami
+        </a>
       </div>
     </div>
   );

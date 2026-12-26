@@ -8,18 +8,18 @@ const columns = [
   {
     title: "Jelajahi",
     links: [
-      { label: "Beranda", href: "#beranda" },
-      { label: "Tentang Kami", href: "#tentang" },
-      { label: "Lokasi", href: "#lokasi" },
-      { label: "Program Kerja", href: "#program" },
-      { label: "Partnership", href: "#partnership" },
+      { label: "Beranda", href: "/#beranda" },
+      { label: "Tentang Kami", href: "/#tentang" },
+      { label: "Lokasi", href: "/#lokasi" },
+      { label: "Program Kerja", href: "/#program" },
+      { label: "Partnership", href: "/#partnership" },
     ],
   },
   {
     title: "Dukung Kami",
     links: [
       { label: "Jadi Mitra", href: partnershipPage },
-      { label: "Mitra Kami", href: "#sponsor" },
+      { label: "Mitra Kami", href: "/#sponsor" },
       { label: "Hubungi Kami", href: site.whatsapp },
     ],
   },
@@ -40,7 +40,7 @@ function isExternal(href: string) {
 
 export function Footer() {
   return (
-    <footer id="kontak" data-scrollbar="dark" data-scrollbar-track="#a3551f" className="overflow-hidden bg-teracota-deep text-ivory">
+    <footer id="kontak" data-scrollbar="dark" data-scrollbar-track="#a3551f" className="-mt-10 overflow-hidden bg-teracota-deep pt-10 text-ivory">
       <div className="ds-zoom relative mx-auto max-w-[1512px] px-6 pt-16 pb-10 lg:h-[822px] lg:w-[1512px] lg:max-w-none lg:p-0">
         <nav
           aria-label="Footer"
@@ -63,7 +63,7 @@ export function Footer() {
                       </a>
                     ) : (
                       <span>
-                        {l.label} <span className="text-[0.7em]">(segera)</span>
+                        {l.label} <span className="text-[0.7em] hidden">(segera)</span>
                       </span>
                     )}
                   </li>

@@ -3,16 +3,15 @@ import { Button } from "@/components/ui/Button";
 import { partnershipPage, site } from "@/lib/site";
 import type { CSSProperties } from "react";
 
-// Figma: "Partnership Section" (1453:1024), reworked as the hook into the partnership page.
-// The photo band is cut to a strip so the section can carry an offer: what a contribution
-// becomes, the facts a partner needs to decide to read on, and the way in.
-// Everything below comes from the team's sponsorship proposal (packages Bronze Rp5 jt to
-// Diamond Rp84 jt+, cash or in-kind, regular open reports up to Narmada Festival).
+// Figma: "Partnership Section" (1453:1024). A 1512 x 982 stage: framed photo, title, the
+// team's note and two buttons, centred on a cream-to-teracota gradient. The frame's sizes
+// already carry the 86% content step, so the stage uses the full screen scale (ds-zoom-ui).
 //
-// Contrast: the visible fill runs teracota to text-safe teracota, so the ivory title (large
-// text, 3.7:1 and up) and the hook (set at 24px or more) both clear WCAG AA.
-const facts = ["5 paket, Rp5–84 juta", "Tunai atau non-tunai", "Laporan terbuka berkala"];
-
+// Contrast: the gradient ends on the text-safe teracota, and ends just before the note starts
+// (Figma: teracota at 77.7%), so the note clears WCAG AA. Below lg the photo takes a smaller
+// share of the height, so the gradient ends sooner.
+//
+// One screen tall: on short laptop screens the photo gives up height so everything still fits.
 export function Partnership() {
   return (
     <section
@@ -20,67 +19,62 @@ export function Partnership() {
       data-scrollbar="dark"
       data-scrollbar-track="#a3551f"
       aria-labelledby="partnership-judul"
-      className="relative flex flex-col overflow-hidden bg-linear-to-b from-teracota from-35% to-teracota-deep"
+      className="relative -my-10 flex min-h-[calc(100svh+80px)] scroll-mt-[-40px] flex-col justify-center overflow-hidden bg-linear-to-b from-cream to-teracota-deep to-45% py-10 lg:to-73%"
     >
-      {/* Photo strip, with the team's note on frosted glass at the right (laptops and up). */}
-      <div data-reveal="frame" className="relative h-[240px] shrink-0 overflow-hidden md:h-[340px] lg:h-[calc(380px*var(--dsc-lg))]">
-        <Image
-          src="/partnership/kerjasama.png"
-          alt="Tangan-tangan bertumpuk di tengah lingkaran, tanda kerja sama"
-          fill
-          sizes="100vw"
-          className="object-cover object-[60%_45%]"
-        />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-black/35" />
-        <div className="absolute top-1/2 right-[max(24px,calc(50%-700px*var(--dsc-lg)))] -translate-y-1/2 max-lg:hidden">
-          <div
-            data-reveal="fade"
-            style={{ "--reveal-delay": "300ms" } as CSSProperties}
-            className="ds-zoom relative w-[577.95px] overflow-hidden rounded-[12px] px-[26px] py-[32px] backdrop-blur-[6.874px]"
-          >
-            <Image src="/partnership/glass.png" alt="" fill sizes="578px" className="pointer-events-none object-cover" />
-            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] bg-linear-to-b from-ivory to-ivory/0 p-px [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]" />
-            <p className="relative ml-auto max-w-[455px] text-right text-[24px] text-ivory text-shadow-[0px_4px_4px_#00000040]">
-              Langkah kami di Narmada tidak akan sejauh ini tanpa uluran tangan banyak pihak. Bagi kami, setiap
-              dukungan sangat berarti, baik berupa dana, tenaga, ilmu, maupun doa.
-            </p>
+      <div className="ds-zoom-ui mx-auto flex w-full flex-col items-center px-6 pt-6 pb-16 text-center lg:w-[1512px] lg:px-0 lg:pt-[31px] lg:pb-[65px]">
+        <div
+          data-reveal="frame"
+          className="relative aspect-[4/3] w-full overflow-hidden rounded-[15px] md:aspect-[1326/508] lg:aspect-auto lg:h-[max(320px,min(508px,calc(100svh/var(--ds)-478px)))] lg:ml-[20px] lg:w-[1326px]"
+        >
+          {/* Figma's crop: the photo is 132.9% of the frame's width, flush with its right edge. */}
+          <div className="absolute inset-0 md:inset-auto md:top-[-53%] md:left-[-32.87%] md:aspect-[1762.4/1175.08] md:w-[132.91%]">
+            <Image
+              src="/partnership/kerjasama.png"
+              alt="Tangan-tangan bertumpuk di tengah lingkaran, tanda kerja sama"
+              fill
+              sizes="(min-width: 768px) 133vw, 100vw"
+              className="object-cover object-[45%_50%]"
+            />
           </div>
         </div>
-      </div>
 
-      <div className="ds-zoom relative mx-auto flex w-full flex-1 flex-col items-center justify-center px-6 pt-10 pb-16 text-center lg:-mt-[34px] lg:w-[1512px] lg:flex-none lg:px-0 lg:pt-0 lg:pb-[72px]">
         <h2
           id="partnership-judul"
           data-reveal-stagger="140"
-          className="flex flex-wrap items-center justify-center font-display leading-[1.135] text-ivory text-shadow-[0px_3.446px_6.547px_#0000008a] lg:flex-nowrap lg:whitespace-nowrap"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-4 font-display leading-[1.135] text-ivory lg:mt-[38px] lg:ml-[20px] lg:flex-nowrap lg:gap-0 lg:text-left lg:whitespace-nowrap"
         >
-          <span data-reveal="rise" className="text-[68.913px] max-md:text-[44px]">Dukungan&nbsp;</span>
-          <span data-reveal="rise" className="text-[137.826px] max-md:text-[80px]">&amp;</span>
-          <span data-reveal="rise" className="text-[68.913px] max-md:text-[44px]">&nbsp;Partnership</span>
+          <span data-reveal="rise" className="text-[68.913px] max-md:text-[min(44px,11.8vw)] lg:h-[89.587px] lg:w-[456.55px]">Dukungan</span>
+          <span data-reveal="rise" className="text-[137.826px] max-md:text-[80px] lg:h-[148.163px] lg:w-[115.43px]">&amp;</span>
+          <span data-reveal="rise" className="text-[68.913px] max-md:text-[min(44px,11.8vw)] lg:h-[90.449px] lg:w-[503.927px]">Partnership</span>
         </h2>
 
-        <ul
+        <p
           data-reveal="fade"
-          style={{ "--reveal-delay": "400ms" } as CSSProperties}
-          className="mt-6 flex flex-wrap justify-center gap-y-3 text-[30px] font-bold text-bright-yellow max-md:flex-col max-md:text-[19px]"
+          style={{ "--reveal-delay": "300ms" } as CSSProperties}
+          className="mt-6 max-w-[980px] text-[24px] text-ivory max-md:text-[18px] lg:mt-[19px] lg:leading-[normal]"
         >
-          {facts.map((f, i) => (
-            <li key={f} className={`px-8 max-md:px-0 ${i ? "md:border-l-2 md:border-bright-yellow/40" : ""}`}>
-              {f}
-            </li>
-          ))}
-        </ul>
+          Langkah kami di Narmada tidak akan sejauh ini tanpa uluran tangan banyak pihak. Bagi kami, setiap
+          dukungan sangat berarti, baik berupa dana, tenaga, ilmu, maupun doa. Mari ikut menjadi bagian dari
+          kebaikan yang terus mengalir untuk masyarakat Narmada.
+        </p>
 
+        {/* Buttons at Figma's 86% size. Both share the width "Detail Partnership" needs with its hover arrow. */}
         <div
           data-reveal="fade"
-          style={{ "--reveal-delay": "500ms" } as CSSProperties}
-          className="mt-12 flex flex-wrap justify-center gap-[24.12px] max-md:mt-10 max-md:gap-4"
+          style={{ "--reveal-delay": "400ms" } as CSSProperties}
+          className="mt-10 flex flex-wrap justify-center gap-[28px] max-md:gap-3 lg:mt-[40.6px] lg:[zoom:0.8614]"
         >
-          <Button variant="secondary" href={partnershipPage} className="max-md:min-w-0 max-md:text-[22px]">
-            Lihat paket kemitraan
+          <Button
+            variant="secondary"
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-[326px] px-2! max-md:w-[216px]"
+          >
+            Kontak kami
           </Button>
-          <Button variant="outline" href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="max-md:min-w-0 max-md:text-[22px]">
-            Hubungi Kami
+          <Button variant="outline" href={partnershipPage} className="w-[326px] px-2! max-md:w-[216px]">
+            Detail Partnership
           </Button>
         </div>
       </div>

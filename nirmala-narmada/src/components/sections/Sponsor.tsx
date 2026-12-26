@@ -9,26 +9,24 @@ import type { CSSProperties } from "react";
 // the "Sponsor Kami" title stays hidden; adding an entry to `sponsors` brings the title back.
 const hasSponsors = sponsors.length > 0;
 
-// Songket band: a green fade cut by the songket pattern, laid twice in Figma for density.
+// Songket band: green cut by the songket pattern, fading away from the corner. The stops follow
+// Figma's rendered curve; the second mask fades the band's far end so it never stops on an edge.
 function SongketCorner({ x, y, rotate, maskAt }: { x: number; y: number; rotate: string; maskAt: string }) {
-  const layer = (
-    <div
-      className="h-[515.117px] w-[1014.702px]"
-      style={{
-        backgroundImage: "linear-gradient(180.525deg, var(--color-royal-green) 0.887%, rgb(241 241 241 / 0) 68.558%)",
-        maskImage: "url(/about/songket-mask.webp)",
-        maskSize: "1166.189px 965.963px",
-        maskPosition: maskAt,
-        maskRepeat: "no-repeat",
-      }}
-    />
-  );
   return (
     <div aria-hidden className="pointer-events-none absolute flex h-[907.8px] w-[1137.82px] items-center justify-center" style={{ left: x, top: y }}>
-      <div className="relative flex-none" style={{ transform: rotate }}>
-        {layer}
-        <div className="absolute inset-0">{layer}</div>
-      </div>
+      <div
+        className="h-[515.117px] w-[1014.702px] flex-none"
+        style={{
+          transform: rotate,
+          backgroundImage:
+            "linear-gradient(to bottom, rgb(20 51 17 / 0.9) 5px, rgb(20 51 17 / 0.68) 85px, rgb(20 51 17 / 0.43) 150px, rgb(20 51 17 / 0.22) 210px, rgb(20 51 17 / 0.08) 270px, rgb(20 51 17 / 0) 340px)",
+          maskImage: "url(/about/songket-mask.webp), linear-gradient(to right, transparent, #000 30%)",
+          maskSize: "1166.189px 965.963px, 100% 100%",
+          maskPosition: `${maskAt}, 0 0`,
+          maskRepeat: "no-repeat",
+          maskComposite: "intersect",
+        }}
+      />
     </div>
   );
 }
@@ -74,7 +72,7 @@ function Invitation({ compact = false }: { compact?: boolean }) {
       <p aria-hidden className={`font-display leading-[1.05] text-balance text-teracota-deep ${compact ? "text-[34px]" : "text-[64px]"}`}>
         Jadilah mitra pertama kami
       </p>
-      <Button href={partnershipPage} className={compact ? "mt-2 min-w-0 text-[20px]" : "mt-3"}>
+      <Button href={partnershipPage} className={compact ? "mt-2" : "mt-3"}>
         Lihat paket kemitraan
       </Button>
     </div>
@@ -87,30 +85,30 @@ export function Sponsor() {
       id="sponsor"
       data-scrollbar="light"
       aria-labelledby="sponsor-judul"
-      className="relative flex items-center justify-center overflow-hidden bg-paper"
+      className="relative z-10 flex min-h-svh items-center justify-center overflow-hidden rounded-[24px] bg-paper md:rounded-[40px]"
     >
       <h2 id="sponsor-judul" className="sr-only">
         {hasSponsors ? "Sponsor Kami" : "Jadilah mitra pertama kami"}
       </h2>
       {/* Songket corners hang off the section's own corners, so wide screens never cut them. */}
-      <div aria-hidden className="ds-zoom-md absolute -top-12 right-4 size-0 max-md:hidden">
+      <div aria-hidden className="ds-zoom-md absolute top-0 right-0 size-0 max-md:hidden">
         <SongketCorner x={778.9 - 1512} y={-253} rotate="rotate(26deg)" maskAt="-28.368px 0px" />
       </div>
-      <div aria-hidden className="ds-zoom-md absolute -bottom-10 left-4 size-0 max-md:hidden">
+      <div aria-hidden className="ds-zoom-md absolute bottom-0 left-0 size-0 max-md:hidden">
         <SongketCorner x={-349.44} y={356.22 - 982} rotate="rotate(-154deg)" maskAt="0px -58.164px" />
       </div>
 
       <div className="ds-zoom-md relative h-[982px] w-[1512px] shrink-0 max-md:hidden">
         {hasSponsors && (
         <div className="absolute top-[123.29px] left-1/2 -translate-x-1/2">
-          <p aria-hidden data-reveal="rise" className="text-teracota text-stroke [--stroke-w:2px] [--stroke-c:var(--color-teracota)] font-display text-[64px] leading-[normal] whitespace-nowrap drop-shadow-[0_3.469px_3.5px_#0000007d]">
+          <p aria-hidden data-reveal="rise" className="text-teracota text-stroke [--stroke-w:2px] [--stroke-c:var(--color-teracota)] font-display text-[64px] leading-[normal] whitespace-nowrap">
             Sponsor Kami
           </p>
         </div>
         )}
 
         {/* Without the title the frame sits at the stage's vertical centre. */}
-        <div data-reveal="card" style={{ "--reveal-delay": "150ms" } as CSSProperties} className={hasSponsors ? "absolute inset-0" : "absolute inset-x-0 top-[-67.6px] h-full"}>
+        <div data-reveal="card" data-parallax="56" style={{ "--reveal-delay": "150ms" } as CSSProperties} className={hasSponsors ? "absolute inset-0" : "absolute inset-x-0 top-[-67.6px] h-full"}>
           {/* The frame: white field, 15px border in a radial gold-to-teracota gradient. */}
           <div
             className="absolute top-[251.09px] left-[179.61px] h-[615px] w-[1151px] border-[15px] border-transparent"
@@ -132,12 +130,13 @@ export function Sponsor() {
       {/* Phones: title (once there are sponsors) and the frame. */}
       <div className="w-full px-6 py-20 md:hidden">
         {hasSponsors && (
-        <p aria-hidden data-reveal="rise" className="mb-8 text-teracota text-stroke [--stroke-w:2px] [--stroke-c:var(--color-teracota)] text-center font-display text-[36px] whitespace-nowrap drop-shadow-[0_3.469px_3.5px_#0000007d]">
+        <p aria-hidden data-reveal="rise" className="mb-8 text-teracota text-stroke [--stroke-w:2px] [--stroke-c:var(--color-teracota)] text-center font-display text-[36px] whitespace-nowrap">
           Sponsor Kami
         </p>
         )}
         <div
           data-reveal="card"
+          data-parallax="36"
           className="w-full border-[8px] border-transparent px-5 py-10"
           style={{
             background:

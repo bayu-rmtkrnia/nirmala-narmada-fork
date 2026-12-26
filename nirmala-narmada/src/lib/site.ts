@@ -9,11 +9,12 @@ export const site = {
   proposal: "https://drive.google.com/file/d/1YWB4Kv33kVoV90DTqS7Biv-Q3MYEpLkK/view",
 };
 
+// Rooted at "/", so they also work from the program pages.
 export const navLinks = [
-  { label: "Tentang Kami", href: "#tentang" },
-  { label: "Lokasi", href: "#lokasi" },
-  { label: "Program Kerja", href: "#program" },
-  { label: "Partnership", href: "#partnership" },
+  { label: "Tentang Kami", href: "/#tentang" },
+  { label: "Lokasi", href: "/#lokasi" },
+  { label: "Program Kerja", href: "/#program" },
+  { label: "Partnership", href: "/#partnership" },
 ];
 
 // The partnership page (packages, benefits, steps). Not built yet: the homepage links ahead to it.

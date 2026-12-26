@@ -34,7 +34,7 @@ Success: a visitor gets in touch about a partnership, whether by WhatsApp ("Kont
 - Program clusters: Saintek, Soshum, Agro, Medika.
 - **Undecided, do not invent:**
   - the sponsor and partner list ("Sponsor Kami" stays empty until real sponsors are confirmed);
-  - detailed work programs, which are still tentative (show clusters only);
+  - detailed work programs, which are still tentative: show only what the proposal states, always marked as a plan (`src/lib/programs.ts`; Soshum so far, other clusters not entered yet);
   - village figures, which still need verification. They currently read:
     - Keru: 5.694 jiwa, 1.809 KK, 106,42 ha sawah, 97,59 ha kelapa, 680 keluarga peternak kecil.
     - Mekarsari: 2.252 jiwa, 97,53 ha, 50 jenis usaha pangan, ±Rp10,87 M.
