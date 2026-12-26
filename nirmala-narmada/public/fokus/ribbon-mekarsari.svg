@@ -1,18 +1,18 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="68.9775" height="697.545" viewBox="0 0 68.9775 697.545" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="57.8545" height="742.293" viewBox="0 0 57.8545 742.293" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Rectangle 13">
-<path d="M3.35994 38.9967L34.4888 4.97719L65.6176 38.9967V657.017L34.4888 692.454L3.35994 657.017V38.9967Z" fill="url(#paint0_linear_0_9)"/>
-<mask id="stroke0_0_9" maskUnits="userSpaceOnUse" x="-0.64006" y="-0.0228128" width="70" height="698" fill="black">
-<rect fill="white" x="-0.64006" y="-0.0228128" width="70" height="698"/>
-<path d="M3.35994 38.9967L34.4888 4.97719L65.6176 38.9967V657.017L34.4888 692.454L3.35994 657.017V38.9967Z"/>
+<path d="M2.81813 41.07L28.9273 4.82178L55.0364 41.07V699.579L28.9273 737.338L2.81813 699.579V41.07Z" fill="url(#paint0_linear_0_18)"/>
+<mask id="stroke0_0_18" maskUnits="userSpaceOnUse" x="-0.181869" y="-0.178217" width="59" height="743" fill="black">
+<rect fill="white" x="-0.181869" y="-0.178217" width="59" height="743"/>
+<path d="M2.81813 41.07L28.9273 4.82178L55.0364 41.07V699.579L28.9273 737.338L2.81813 699.579V41.07Z"/>
 </mask>
-<path d="M3.35994 38.9967V657.017L34.4888 692.454L65.6176 657.017V38.9967L34.4888 4.97719L3.35994 38.9967Z" stroke-width="6.71988" stroke="url(#paint1_linear_0_9)" mask="url(#stroke0_0_9)"/>
+<path d="M2.81813 41.07V699.579L28.9273 737.338L55.0364 699.579V41.07L28.9273 4.82178L2.81813 41.07Z" stroke-width="5.63626" stroke="url(#paint1_linear_0_18)" mask="url(#stroke0_0_18)"/>
 </g>
 <defs>
-<linearGradient id="paint0_linear_0_9" x1="34.4888" y1="4.97719" x2="34.4888" y2="692.454" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_18" x1="28.9273" y1="4.82178" x2="28.9273" y2="737.338" gradientUnits="userSpaceOnUse">
 <stop stop-color="#745D01"/>
 <stop offset="1" stop-color="#934200"/>
 </linearGradient>
-<linearGradient id="paint1_linear_0_9" x1="34.4888" y1="519.522" x2="34.4888" y2="692.455" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint1_linear_0_18" x1="28.9273" y1="553.077" x2="28.9273" y2="737.338" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFEFAE"/>
 <stop offset="1" stop-color="#FACBA4"/>
 </linearGradient>

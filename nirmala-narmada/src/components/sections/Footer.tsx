@@ -1,9 +1,9 @@
 import { Wordmark } from "@/components/Wordmark";
-import { site } from "@/lib/site";
+import { partnershipPage, site } from "@/lib/site";
 import type { CSSProperties } from "react";
 
-// Figma: second "Partnership Section" frame (1455:1152), the site footer.
-// Tightened from the 822px Figma frame to a 1512 x 560 stage so it reads as a footer on laptops.
+// Figma: "Footer Section" (1570:999), a 1512 x 822 stage on laptops and up. The fill is the
+// text-safe teracota: ivory on Figma's teracota is 3.7:1, on this one 4.6:1.
 const columns = [
   {
     title: "Jelajahi",
@@ -18,8 +18,8 @@ const columns = [
   {
     title: "Dukung Kami",
     links: [
-      { label: "Jadi Mitra", href: site.proposal },
-      { label: "Mitra Kami", href: "#partnership" },
+      { label: "Jadi Mitra", href: partnershipPage },
+      { label: "Mitra Kami", href: "#sponsor" },
       { label: "Hubungi Kami", href: site.whatsapp },
     ],
   },
@@ -40,44 +40,46 @@ function isExternal(href: string) {
 
 export function Footer() {
   return (
-    <footer id="kontak" data-scrollbar="dark" data-scrollbar-track="#b86226" className="bg-teracota text-ivory">
-      <div className="ds-zoom relative mx-auto max-w-[1512px] px-6 pt-16 pb-10 lg:h-[560px] lg:w-[1512px] lg:max-w-none lg:px-[124px] lg:pt-[80px] lg:pb-0">
-        <div className="flex flex-wrap items-start justify-between gap-12">
-          <nav aria-label="Footer" data-reveal-stagger="100" className="flex flex-wrap gap-x-[64px] gap-y-10 text-[24px] leading-[normal] max-md:text-[20px]">
-            {columns.map((col) => (
-              <div key={col.title} data-reveal="fade" className="min-w-[160px]">
-                <h2 className="text-[26px] font-bold max-md:text-[22px]">{col.title}</h2>
-                <ul className="mt-[20px] flex flex-col gap-[4px]">
-                  {col.links.map((l) => (
-                    <li key={l.label} className="leading-[36px]">
-                      {l.href ? (
-                        <a
-                          href={l.href}
-                          className="underline-offset-4 hover:underline"
-                          {...(isExternal(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        >
-                          {l.label}
-                        </a>
-                      ) : (
-                        <span>{l.label}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
+    <footer id="kontak" data-scrollbar="dark" data-scrollbar-track="#a3551f" className="overflow-hidden bg-teracota-deep text-ivory">
+      <div className="ds-zoom relative mx-auto max-w-[1512px] px-6 pt-16 pb-10 lg:h-[822px] lg:w-[1512px] lg:max-w-none lg:p-0">
+        <nav
+          aria-label="Footer"
+          data-reveal-stagger="100"
+          className="flex flex-wrap gap-x-[103px] gap-y-10 text-[32px] leading-[41px] max-lg:gap-x-16 max-md:text-[20px] max-md:leading-[30px] lg:absolute lg:top-[91px] lg:left-[124px]"
+        >
+          {columns.map((col, i) => (
+            <div key={col.title} data-reveal="fade" className={i === 1 ? "w-[213px] max-md:w-auto" : "w-[195px] max-md:w-auto"}>
+              <h2 className="font-bold">{col.title}</h2>
+              <ul className="mt-[26px] flex flex-col gap-[6px] max-md:mt-3">
+                {col.links.map((l) => (
+                  <li key={l.label} className="whitespace-nowrap">
+                    {l.href ? (
+                      <a
+                        href={l.href}
+                        className="underline-offset-4 hover:underline"
+                        {...(isExternal(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <span>
+                        {l.label} <span className="text-[0.7em]">(segera)</span>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
-          <div data-reveal="card" style={{ "--reveal-delay": "250ms" } as CSSProperties} className="lg:mt-[60px] max-md:[zoom:0.55]">
-            <Wordmark tone="white" />
-          </div>
+        <div data-reveal="card" style={{ "--reveal-delay": "250ms" } as CSSProperties} className="max-lg:mt-14 max-md:[zoom:0.55] lg:absolute lg:top-[501.52px] lg:left-[850.4px]">
+          <Wordmark tone="white" flat />
         </div>
 
-        <div data-reveal="fade" style={{ "--reveal-delay": "350ms" } as CSSProperties} className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-white pt-[14px] text-[20px] leading-[normal] lg:absolute lg:right-[124px] lg:bottom-[48px] lg:left-[124px] lg:mt-0 max-md:text-[16px]">
-          <p>©2027 KKN-PPM UGM NirmalaNarmada</p>
-          <a href="#beranda" className="underline-offset-4 hover:underline">
-            Kembali ke atas
-          </a>
+        <div data-reveal="fade" style={{ "--reveal-delay": "350ms" } as CSSProperties} className="mt-10 lg:absolute lg:top-[695px] lg:left-[116px] lg:mt-0">
+          <span aria-hidden className="block h-[3px] w-full bg-white lg:w-[640px]" />
+          <p className="mt-[10px] pl-[6px] text-[28px] leading-[normal] max-md:pl-0 max-md:text-[16px]">©2027 KKN-PPM UGM Nirmala Narmada</p>
         </div>
       </div>
     </footer>

@@ -4,21 +4,15 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Plays the entrance of every [data-reveal] element once, as it enters the screen.
-// Styles live in globals.css; without the .reveal class on <html> nothing is hidden.
+// Styles (and the stagger delays) live in globals.css; without the .reveal class on <html>
+// nothing is hidden.
 export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
     const root = document.documentElement;
+    root.setAttribute("data-reveal-ready", "");
     if (!root.classList.contains("reveal")) return;
-
-    // Stagger: children of [data-reveal-stagger] get increasing delays.
-    document.querySelectorAll<HTMLElement>("[data-reveal-stagger]").forEach((group) => {
-      const step = Number(group.dataset.revealStagger) || 90;
-      group.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el, i) => {
-        if (!el.style.getPropertyValue("--reveal-delay")) el.style.setProperty("--reveal-delay", `${i * step}ms`);
-      });
-    });
 
     const observer = new IntersectionObserver(
       (entries) => {

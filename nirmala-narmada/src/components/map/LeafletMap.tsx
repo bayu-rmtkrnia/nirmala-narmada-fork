@@ -44,12 +44,19 @@ export default function LeafletMap({ center, zoom, markers = [], tile = "osm", l
         center={center}
         zoom={zoom}
         scrollWheelZoom={false}
+        // Touch: one finger scrolls the page, two fingers pinch the map.
+        dragging={!L.Browser.mobile}
+        // Keyboard users pass the map in one Tab stop (the zoom buttons stay clickable).
+        keyboard={false}
+        ref={(map) => {
+          map?.getContainer().querySelectorAll("a").forEach((a) => a.closest(".leaflet-control-zoom") && a.setAttribute("tabindex", "-1"));
+        }}
         className="size-full"
         style={{ background: "transparent" }}
       >
         <TileLayer url={t.url} attribution={t.attribution} maxZoom={19} />
         {markers.map((m) => (
-          <Marker key={m.label} position={m.position} icon={pinIcon(m.label)} title={m.label} />
+          <Marker key={m.label} position={m.position} icon={pinIcon(m.label)} title={m.label} keyboard={false} />
         ))}
       </MapContainer>
     </div>

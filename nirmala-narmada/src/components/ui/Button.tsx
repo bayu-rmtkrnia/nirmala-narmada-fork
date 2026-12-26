@@ -7,10 +7,12 @@ type Variant = "primary" | "secondary" | "outline";
 // On hover the colors swap and an up-right arrow slides in. The button never changes width:
 // room for the arrow is always reserved, and at rest the label is shifted to the optical
 // centre; on hover the label moves aside as the arrow arrives.
-// "button 3" (outline) has no hover symbol in Figma; it only gains the arrow.
+// "button 3" (outline) has no hover symbol in Figma. Its transparent fill left the label at
+// ~3:1 on the orange gradient, so it sits on earth (6.7:1) and deepens to royal green on hover.
+// Primary uses the text-safe teracota; its hover label is royal green (cream + teracota is 3.3:1).
 const variants: Record<Variant, { base: string; arrow: string }> = {
   primary: {
-    base: "bg-teracota text-ivory hover:bg-cream hover:text-teracota",
+    base: "bg-teracota-deep text-ivory hover:bg-cream hover:text-royal-green",
     arrow: "/icons/arrow-up-right-teracota.svg",
   },
   secondary: {
@@ -18,7 +20,7 @@ const variants: Record<Variant, { base: string; arrow: string }> = {
     arrow: "/icons/arrow-up-right-cream.svg",
   },
   outline: {
-    base: "border-2 border-cream text-bright-yellow",
+    base: "border-2 border-cream bg-earth text-bright-yellow hover:bg-royal-green",
     arrow: "/icons/arrow-up-right-cream.svg",
   },
 };
@@ -30,7 +32,7 @@ type ButtonProps =
 export function Button(allProps: ButtonProps) {
   const { variant = "primary", className = "", children } = allProps;
   const v = variants[variant];
-  const classes = `group inline-flex h-14 min-w-62 items-center justify-center overflow-hidden rounded-lg px-6 font-sans text-button transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teracota ${v.base} ${className}`;
+  const classes = `group inline-flex h-14 min-w-62 items-center justify-center overflow-hidden rounded-lg px-6 font-sans text-button transition-colors duration-200 ${v.base} ${className}`;
 
   // Arrow is 27px + 9px gap = 36px; the row rests 18px to the right so the label is centred.
   const ease = "duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";

@@ -3,8 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 // Figma: "Proker Section" (1217:12589).
 
-const down = "bg-linear-to-b from-[#e8be69] to-[#ba6629]";
-const up = "bg-linear-to-b from-[#ba6629] to-[#e8be69]";
+const gradient = "bg-linear-to-b from-teracota to-royal-green";
 
 function ClusterCard({ name, gradient, labelAt, children }: {
   name: string;
@@ -20,19 +19,20 @@ function ClusterCard({ name, gradient, labelAt, children }: {
       <h3
         className={`absolute left-[18.21px] text-paper ${labelAt === "top" ? "top-[29px]" : "top-[447px]"}`}
       >
-        <span className="block text-[24px] leading-[normal]">Klaster</span>
+        <span className="block text-[24px] leading-[normal]">Klaster</span>{" "}
         <span className="text-stroke [--stroke-w:2px] [--stroke-c:var(--color-ivory)] -mt-[8px] block font-display text-[40px] leading-[normal]">{name}</span>
       </h3>
     </li>
   );
 }
 
-// Decorative songket ring, faded by its Figma mask.
+// Decorative songket ring, faded by its Figma mask. The ring turns on its own centre at
+// 180 degrees a minute (one turn per 2 minutes) under the fixed fade.
 function Ring({ side }: { side: "left" | "right" }) {
   const r =
     side === "left"
       ? {
-          box: "left-[16.99px] top-[591.73px] size-[435.503px]",
+          box: "left-[16.99px] top-[500px] size-[435.503px]",
           inner: "-scale-y-100 rotate-[124.65deg]",
           src: "/proker/ring-left.svg",
           mask: "/proker/ring-left-mask.svg",
@@ -62,7 +62,7 @@ function Ring({ side }: { side: "left" | "right" }) {
           maskRepeat: "no-repeat",
         }}
       >
-        <Image src={r.src} alt="" width={r.size} height={r.size} className="max-w-none" />
+        <Image src={r.src} alt="" width={r.size} height={r.size} className="max-w-none motion-safe:animate-[ring-spin_120s_linear_infinite]" />
       </div>
     </div>
   );
@@ -70,19 +70,20 @@ function Ring({ side }: { side: "left" | "right" }) {
 
 export function ProgramKerja() {
   return (
-    <section id="program" data-scrollbar="light" aria-labelledby="program-judul" className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-paper">
-      <div className="ds-zoom relative mx-auto w-full max-w-[1512px] pt-[123px] pb-[120px] lg:h-[930px] lg:w-[1512px] lg:max-w-none lg:pb-0">
+    <section id="program" data-scrollbar="light" aria-labelledby="program-judul" className="relative flex flex-col justify-center overflow-hidden bg-paper">
+      <div className="ds-zoom relative mx-auto w-full max-w-[1512px] pt-[123px] pb-[120px] lg:h-[1000px] lg:w-[1512px] lg:max-w-none lg:pt-[165px] lg:pb-0">
         <Ring side="left" />
         <Ring side="right" />
-        <h2 id="program-judul" className="px-6 lg:pl-[111.5px]">
-          <span data-reveal="fade" className="block text-[36px] leading-[normal] text-teracota max-md:text-[24px]">Terstruktur melalui</span>
-          <span data-reveal="rise" style={{ "--reveal-delay": "100ms" } as CSSProperties} className="text-gradient-teracota text-stroke [--stroke-w:3px] [--stroke-c:var(--color-teracota)] -mt-[16px] block font-display text-h1 drop-shadow-[0_4px_4px_#0000007d] max-md:mt-0 max-md:text-[60px]">
+        {/* Title at 80% of the Figma size on laptops and up; cards and rings keep theirs. */}
+        <h2 id="program-judul" className="px-6 lg:pl-[139.4px] lg:[zoom:0.8]">
+          <span data-reveal="fade" className="block text-[36px] leading-[normal] text-teracota-deep max-md:text-[24px]">Terstruktur melalui</span>{" "}
+          <span data-reveal="rise" style={{ "--reveal-delay": "100ms" } as CSSProperties} className="text-teracota text-stroke [--stroke-w:3px] [--stroke-c:var(--color-teracota)] -mt-[16px] block font-display text-h1 drop-shadow-[0_4px_4px_#0000007d] max-md:mt-0 max-md:text-[60px]">
             Program Kerja
           </span>
         </h2>
 
         <ul data-reveal-stagger="110" className="mx-auto mt-[38px] flex w-fit flex-wrap justify-center gap-[8px] max-lg:[zoom:0.7] max-md:grid max-md:grid-cols-2 max-md:[zoom:0.62]">
-          <ClusterCard name="Saintek" gradient={down} labelAt="bottom">
+          <ClusterCard name="Saintek" gradient={gradient} labelAt="bottom">
             <div className="absolute top-[-16px] left-[7px] flex h-[391.396px] w-[476.165px] items-center justify-center">
               <div className="relative h-[274.869px] w-[409.827px] flex-none rotate-[18.63deg] overflow-hidden">
                 <Image
@@ -102,7 +103,7 @@ export function ProgramKerja() {
             </div>
           </ClusterCard>
 
-          <ClusterCard name="Soshum" gradient={up} labelAt="top">
+          <ClusterCard name="Soshum" gradient={gradient} labelAt="top">
             <div className="absolute top-[128px] left-[-107px] flex h-[615.332px] w-[634.033px] items-center justify-center">
               <div className="relative h-[498.498px] w-[524.709px] flex-none rotate-[-14.7deg] blur-[2.6px] drop-shadow-[-28px_4px_3.55px_#00000061]">
                 <Image src="/proker/books.png" alt="" fill sizes="525px" className="object-cover" />
@@ -110,7 +111,7 @@ export function ProgramKerja() {
             </div>
           </ClusterCard>
 
-          <ClusterCard name="Agro" gradient={down} labelAt="bottom">
+          <ClusterCard name="Agro" gradient={gradient} labelAt="bottom">
             <div className="absolute top-[-126px] left-[-91px] flex h-[428.371px] w-[611.139px] items-center justify-center">
               <div className="relative h-[302.248px] w-[554.121px] flex-none rotate-[165.87deg] blur-[1.75px] drop-shadow-[2px_20px_3.8px_#00000078]">
                 <Image src="/proker/trowel.png" alt="" fill sizes="554px" className="object-cover" />
@@ -118,7 +119,7 @@ export function ProgramKerja() {
             </div>
           </ClusterCard>
 
-          <ClusterCard name="Medika" gradient={up} labelAt="top">
+          <ClusterCard name="Medika" gradient={gradient} labelAt="top">
             <div className="absolute top-[184.92px] left-[-78.88px] flex h-[463.163px] w-[466.736px] items-center justify-center">
               <div className="relative h-[251.017px] w-[406.607px] flex-none -scale-y-100 rotate-[-135.93deg] overflow-hidden blur-[3.8px] drop-shadow-[5px_-6px_10.85px_#000000ad]">
                 <Image

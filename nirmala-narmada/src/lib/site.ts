@@ -10,12 +10,14 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#beranda" },
-  { label: "About", href: "#tentang" },
-  { label: "Location", href: "#lokasi" },
-  { label: "Works", href: "#program" },
+  { label: "Tentang Kami", href: "#tentang" },
+  { label: "Lokasi", href: "#lokasi" },
+  { label: "Program Kerja", href: "#program" },
   { label: "Partnership", href: "#partnership" },
 ];
+
+// The partnership page (packages, benefits, steps). Not built yet: the homepage links ahead to it.
+export const partnershipPage = "/partnership";
 
 export type LatLng = [number, number];
 
@@ -25,3 +27,7 @@ export const places = {
   keru: { name: "Desa Keru", position: [-8.586, 116.262] as LatLng },
   mekarsari: { name: "Desa Mekarsari", position: [-8.6025, 116.152] as LatLng },
 };
+
+// Confirmed sponsors, in display order. Empty until the first one signs: the Sponsor section
+// then shows an invitation instead of its "Sponsor Kami" title. Never add a placeholder here.
+export const sponsors: { name: string; logo: string; href?: string }[] = [];

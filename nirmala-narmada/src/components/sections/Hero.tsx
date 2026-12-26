@@ -21,7 +21,7 @@ function ButterflyPair({ side }: { side: "left" | "right" }) {
   }
   return (
     <div aria-hidden className="pointer-events-none absolute top-[12.5%] right-0 max-lg:hidden">
-      <div data-reveal="right" style={{ "--reveal-delay": "750ms" } as CSSProperties} className="ds-zoom absolute top-0 right-[-211.23px] h-[507.66px] w-[550.232px]">
+      <div data-reveal="right" style={{ "--reveal-delay": "750ms" } as CSSProperties} className="ds-zoom absolute top-0 right-[-211.23px] h-[507.66px] w-[550.232px] blur-[6px]">
         <div className="absolute top-0 left-[203.38px] flex h-[382.382px] w-[346.847px] items-center justify-center">
           <Image src="/hero/butterfly-right-a.svg" alt="" width={221.524} height={327.483} className="max-w-none rotate-[-31.63deg]" />
         </div>
@@ -46,7 +46,7 @@ export function Hero() {
         src="/hero/waterfall.jpg"
         alt="Air terjun di tengah hutan hijau dengan kolam berair jernih"
         fill
-        priority
+        preload
         sizes="100vw"
         className="object-cover object-[40%_50%]"
       />

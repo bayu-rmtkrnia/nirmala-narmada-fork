@@ -7,7 +7,7 @@ type Tone = "silver" | "white";
 
 const parts = (tone: Tone) => `/wordmark/${tone}`;
 
-export function Wordmark({ tone = "silver", className = "" }: { tone?: Tone; className?: string }) {
+export function Wordmark({ tone = "silver", flat = false, className = "" }: { tone?: Tone; flat?: boolean; className?: string }) {
   const p = parts(tone);
   const text =
     tone === "silver"
@@ -18,7 +18,7 @@ export function Wordmark({ tone = "silver", className = "" }: { tone?: Tone; cla
     <div
       role="img"
       aria-label="Nirmala Narmada"
-      className={`relative h-[240px] w-[586px] shrink-0 drop-shadow-[0_4px_3px_#00000080] ${className}`}
+      className={`relative h-[240px] w-[586px] shrink-0 ${flat ? "" : "drop-shadow-[0_4px_3px_#00000080]"} ${className}`}
     >
       <span
         aria-hidden

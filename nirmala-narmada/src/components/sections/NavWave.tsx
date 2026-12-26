@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createGamelan } from "@/lib/gamelan";
 
-// The line is a string fixed at both ends: flat while the music is off, trembling a little on
+// The line is a string fixed at both ends: a still, shallow wave while the music is off (so it
+// reads as sound, not a minus sign), trembling a little on
 // hover, and vibrating with the gamelan's loudness while it plays (after lusion.co's sound
 // toggle). The shape eases between states instead of switching.
 const X0 = 17;
@@ -24,14 +25,16 @@ function linePath(amp: number, t: number) {
   return d;
 }
 
-const FLAT = linePath(0, 0);
+// Resting shape: a frozen wave, low enough to read as "quiet".
+const REST_AMP = 2.4;
+const REST = linePath(REST_AMP, 0);
 
 type Engine = ReturnType<typeof createGamelan>;
 
 export function NavWave() {
   const path = useRef<SVGPathElement>(null);
   const engine = useRef<Engine>(null);
-  const state = useRef({ playing: false, hover: false, amp: 0, t: 0, raf: 0, last: 0 });
+  const state = useRef({ playing: false, hover: false, amp: REST_AMP, t: 0, raf: 0, last: 0 });
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -52,14 +55,13 @@ export function NavWave() {
       const dt = Math.min(0.05, (now - s.last) / 1000);
       s.last = now;
       const level = s.playing ? (engine.current?.level() ?? 0) : 0;
-      const target = s.playing ? 4.5 + level * 9 : s.hover ? 3 : 0;
+      const target = s.playing ? 4.5 + level * 9 : s.hover ? 3.6 : REST_AMP;
       s.amp += (target - s.amp) * Math.min(1, dt * 6);
       if (!reduce) s.t += dt * (s.playing ? 1.6 : 0.8);
       path.current?.setAttribute("d", linePath(s.amp, s.t));
 
-      if (!s.playing && !s.hover && s.amp < 0.02) {
-        path.current?.setAttribute("d", FLAT);
-        s.amp = 0;
+      if (!s.playing && !s.hover && Math.abs(s.amp - REST_AMP) < 0.02) {
+        s.amp = REST_AMP;
         s.raf = 0;
         return;
       }
@@ -97,7 +99,7 @@ export function NavWave() {
       aria-pressed={playing}
       aria-label={label}
       title={label}
-      className="relative size-[70.97px] shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-sm:hidden"
+      className="relative size-[70.97px] shrink-0 cursor-pointer rounded-full max-sm:hidden"
     >
       <svg
         aria-hidden
@@ -111,7 +113,7 @@ export function NavWave() {
         <rect x="2.5" y="2.5" width="75.97" height="75.97" rx="37.985" stroke="url(#nav-wave-ring)" strokeWidth="5" />
         <path
           ref={path}
-          d={FLAT}
+          d={REST}
           stroke="#B86226"
           strokeWidth="5.5"
           strokeLinecap="round"
