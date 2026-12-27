@@ -106,7 +106,7 @@ export function NavWave() {
         <path
           ref={path}
           d={REST}
-          stroke="#B86226"
+          stroke="var(--cluster, #B86226)"
           strokeWidth="4"
           strokeLinecap="round"
           strokeLinejoin="round"

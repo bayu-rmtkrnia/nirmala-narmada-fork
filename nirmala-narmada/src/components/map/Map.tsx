@@ -10,7 +10,9 @@ const LeafletMap = dynamic(() => import("./LeafletMap"), {
   loading: () => <div className="size-full animate-pulse bg-black/10" />,
 });
 
-// Leaflet's script and tiles are only fetched once the map is within a screen of the viewport.
+// Leaflet's script and tiles are only fetched once the map is within a screen of the viewport, and
+// not before the visitor scrolls or the page has been loaded for a while: on phones the first map
+// sits just below the hero and would compete with it.
 export function SiteMap(props: LeafletMapProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -27,8 +29,20 @@ export function SiteMap(props: LeafletMapProps) {
       },
       { rootMargin: "100% 0px" },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    const start = () => io.observe(el);
+    let timer = 0;
+    const later = () => {
+      timer = window.setTimeout(start, 3000);
+    };
+    window.addEventListener("scroll", start, { once: true, passive: true });
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      io.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("scroll", start);
+      window.removeEventListener("load", later);
+    };
   }, []);
 
   return (

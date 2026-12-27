@@ -41,7 +41,7 @@ export function MobileMenu() {
         aria-controls={id}
         aria-label={open ? "Tutup menu" : "Buka menu"}
         onClick={() => setOpen((o) => !o)}
-        className="grid size-11 place-items-center rounded-full text-teracota-deep transition-colors hover:bg-teracota/10"
+        className="grid size-11 place-items-center rounded-full text-accent transition-colors hover:bg-accent/10"
       >
         <svg aria-hidden width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <path d={open ? "M6 6l12 12" : "M4 7h16"} className="transition-[d] duration-300" />
@@ -61,7 +61,7 @@ export function MobileMenu() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-[14px] px-4 py-3 text-[18px] text-teracota-deep transition-colors hover:bg-cream/40"
+                className="block rounded-[14px] px-4 py-3 text-[18px] text-accent transition-colors hover:bg-cream/40"
               >
                 {l.label}
               </a>
@@ -73,7 +73,7 @@ export function MobileMenu() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setOpen(false)}
-          className="mt-2 flex h-11 items-center justify-center gap-2 rounded-[14px] bg-teracota-deep text-[17px] font-semibold text-ivory transition-colors hover:bg-royal-green md:hidden"
+          className="mt-2 flex h-11 items-center justify-center gap-2 rounded-[14px] bg-accent text-[17px] font-semibold text-ivory transition-colors hover:bg-royal-green md:hidden"
         >
           <Image src="/icons/phone.svg" alt="" width={20} height={20} />
           Hubungi Kami

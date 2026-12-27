@@ -5,6 +5,11 @@
  * Named colors come from Figma variables; the rest come from the "Color Pallete" swatches
  * or are fills used repeatedly in the web frames.
  */
+/* Accent of the navbar, always the page's footer color: the cluster's on the program pages
+   (ClusterShell sets --cluster-deep), teracota everywhere else. */
+@theme inline {
+  --color-accent: var(--cluster-deep, var(--color-teracota-deep));
+}
 @theme {
   /* Colors: Figma variables */
   --color-teracota: #b86226;
@@ -52,22 +57,32 @@ body {
    The colors are registered so the change between sections fades instead of snapping. */
 @property --sb-thumb {
   syntax: "<color>";
-  inherits: true;
+  inherits: false;
   initial-value: #b86226;
 }
 @property --sb-track {
   syntax: "<color>";
-  inherits: true;
+  inherits: false;
   initial-value: #f1f1f1;
 }
 html {
-  transition:
-    --sb-thumb 0.7s cubic-bezier(0.65, 0, 0.35, 1),
-    --sb-track 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  /* Only with a mouse: phones draw no colored scrollbar, and the fade costs a style pass a frame. */
+  @media (hover: hover) and (pointer: fine) {
+    transition:
+      --sb-thumb 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      --sb-track 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
   --sb-thumb: var(--color-teracota);
   --sb-track: var(--color-paper);
   scrollbar-width: thin;
   scrollbar-color: var(--sb-thumb) var(--sb-track);
+}
+/* scrollbar-color inherits; stopping it here keeps the fade from restyling the whole page. */
+body {
+  scrollbar-color: auto;
+}
+em {
+  font-family: var(--font-plus-jakarta-italic), var(--font-sans);
 }
 html[data-scrollbar="dark"] {
   --sb-thumb: rgb(255 255 255 / 0.85);
@@ -151,6 +166,16 @@ html[data-scrollbar="dark"] {
 @utility ds-zoom {
   @media (min-width: 1024px) {
     zoom: var(--dsc);
+  }
+}
+/* Width of the program pages: a tenth of the screen on each side, at every desktop size. */
+@utility program-gutter {
+  padding-inline: 24px;
+  @media (min-width: 768px) {
+    padding-inline: 48px;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 10%;
   }
 }
 @utility ds-zoom-md {
@@ -316,7 +341,7 @@ html.reveal #beranda [data-reveal] {
   }
 }
 
-/* Hero butterflies. One cycle is a deep beat, a shallower one, then a short glide with the wings
+/* Butterflies (ui/Butterfly.tsx). One cycle is a deep beat, a shallower one, then a short glide with the wings
    open. rotateY folds the wing towards the viewer around its hinge; perspective gives it depth. */
 @keyframes wing-flap {
   0%,

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 
-export const metadata = { title: "Design System — Nirmala Narmada" };
+export const metadata = { title: "Design System — Nirmala Narmada", robots: { index: false } };
 
 const colors = [
   { name: "teracota", className: "bg-teracota", hex: "#B86226" },

@@ -9,6 +9,11 @@ export const site = {
   proposal: "https://drive.google.com/file/d/1YWB4Kv33kVoV90DTqS7Biv-Q3MYEpLkK/view",
 };
 
+// The public address, for canonical links, the sitemap and share previews. Set NEXT_PUBLIC_SITE_URL
+// once there is a domain; until then Vercel's production address is used.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")).replace(/\/+$/, "");
+
 // Rooted at "/", so they also work from the program pages.
 export const navLinks = [
   { label: "Tentang Kami", href: "/#tentang" },

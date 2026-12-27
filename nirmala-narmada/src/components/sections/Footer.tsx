@@ -38,14 +38,16 @@ function isExternal(href: string) {
   return href.startsWith("http");
 }
 
-export function Footer() {
+// The program pages pass their cluster's color. On desktop everything keeps a tenth of the screen
+// free on each side, like the program pages.
+export function Footer({ color = "var(--color-teracota-deep)" }: { color?: string }) {
   return (
-    <footer id="kontak" data-scrollbar="dark" data-scrollbar-track="#a3551f" className="-mt-10 overflow-hidden bg-teracota-deep pt-10 text-ivory">
-      <div className="ds-zoom relative mx-auto max-w-[1512px] px-6 pt-16 pb-10 lg:h-[822px] lg:w-[1512px] lg:max-w-none lg:p-0">
+    <footer id="kontak" data-scrollbar="dark" data-scrollbar-track={color} style={{ backgroundColor: color }} className="-mt-10 overflow-hidden pt-10 text-ivory">
+      <div className="ds-zoom relative px-6 pt-16 pb-10 md:px-12 lg:h-[822px] lg:p-0">
         <nav
           aria-label="Footer"
           data-reveal-stagger="100"
-          className="flex flex-wrap gap-x-[103px] gap-y-10 text-[32px] leading-[41px] max-lg:gap-x-16 max-md:text-[20px] max-md:leading-[30px] lg:absolute lg:top-[91px] lg:left-[124px]"
+          className="flex flex-wrap gap-x-[103px] gap-y-10 text-[32px] leading-[41px] max-lg:gap-x-16 max-md:text-[20px] max-md:leading-[30px] lg:absolute lg:top-[91px] lg:left-[10%]"
         >
           {columns.map((col, i) => (
             <div key={col.title} data-reveal="fade" className={i === 1 ? "w-[213px] max-md:w-auto" : "w-[195px] max-md:w-auto"}>
@@ -73,13 +75,13 @@ export function Footer() {
           ))}
         </nav>
 
-        <div data-reveal="card" style={{ "--reveal-delay": "250ms" } as CSSProperties} className="max-lg:mt-14 max-md:[zoom:0.55] lg:absolute lg:top-[501.52px] lg:left-[850.4px]">
+        <div data-reveal="card" style={{ "--reveal-delay": "250ms" } as CSSProperties} className="max-lg:mt-14 max-md:[zoom:0.55] lg:absolute lg:top-[501.52px] lg:right-[10%]">
           <Wordmark tone="white" flat />
         </div>
 
-        <div data-reveal="fade" style={{ "--reveal-delay": "350ms" } as CSSProperties} className="mt-10 lg:absolute lg:top-[695px] lg:left-[116px] lg:mt-0">
+        <div data-reveal="fade" style={{ "--reveal-delay": "350ms" } as CSSProperties} className="mt-10 lg:absolute lg:top-[695px] lg:mt-0 lg:left-[10%]">
           <span aria-hidden className="block h-[3px] w-full bg-white lg:w-[640px]" />
-          <p className="mt-[10px] pl-[6px] text-[28px] leading-[normal] max-md:pl-0 max-md:text-[16px]">©2027 KKN-PPM UGM Nirmala Narmada</p>
+          <p className="mt-[10px] text-[28px] leading-[normal] max-md:text-[16px]">©2027 KKN-PPM UGM Nirmala Narmada</p>
         </div>
       </div>
     </footer>

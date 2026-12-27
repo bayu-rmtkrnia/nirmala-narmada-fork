@@ -5,7 +5,7 @@ import { NavWave } from "./NavWave";
 
 // Figma: "glass navbar" (1439:8436). On desktop it is drawn at design size and scaled with --ds.
 // The Figma pill faded "Contact Us" into cream (1.3:1 under the last letters); the CTA is a
-// solid text-safe teracota instead, and the labels are Indonesian like the rest of the page.
+// solid accent (the footer color of the page) instead, and the labels are Indonesian like the rest of the page.
 // On phones the CTA moves into the menu (MobileMenu).
 // A zero-height sticky bar: it floats over the hero and stays pinned while the page scrolls.
 export function Navbar() {
@@ -22,7 +22,7 @@ export function Navbar() {
           <a href="/#beranda" aria-label="Nirmala Narmada, ke beranda" className="shrink-0">
             <Image src="/hero/logo-no-bg.png" alt="" width={43.1012} height={44.2358} loading="eager" />
           </a>
-          <ul className="hidden items-center gap-[26px] text-[20.521px] whitespace-nowrap text-teracota-deep lg:flex">
+          <ul className="hidden items-center gap-[26px] text-[20.521px] whitespace-nowrap text-accent lg:flex">
             {navLinks.map((l) => (
               <li key={l.href}>
                 {/* The hidden bold copy (::after) reserves the bold width, so nothing shifts on hover. */}
@@ -40,7 +40,7 @@ export function Navbar() {
             href={site.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-[47.883px] shrink-0 max-md:hidden items-center gap-[7.5px] rounded-[46.173px] bg-teracota-deep px-[25px] text-[24px] font-semibold text-ivory transition-colors hover:bg-royal-green max-lg:ml-auto"
+            className="flex h-[47.883px] shrink-0 max-md:hidden items-center gap-[7.5px] rounded-[46.173px] bg-accent px-[25px] text-[24px] font-semibold text-ivory transition-colors hover:bg-royal-green max-lg:ml-auto"
           >
             <Image src="/icons/phone.svg" alt="" width={24.907} height={24.9072} loading="eager" />
             Hubungi Kami
