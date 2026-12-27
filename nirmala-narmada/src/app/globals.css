@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+/*
+ * Nirmala Narmada design system — imported from Figma (file "NIRMALA-NARMADA", page "web").
+ * Named colors come from Figma variables; the rest come from the "Color Pallete" swatches
+ * or are fills used repeatedly in the web frames.
+ */
+/* Accent of the navbar, always the page's footer color: the cluster's on the program pages
+   (ClusterShell sets --cluster-deep), teracota everywhere else. */
+@theme inline {
+  --color-accent: var(--cluster-deep, var(--color-teracota-deep));
+}
+@theme {
+  /* Colors: Figma variables */
+  --color-teracota: #b86226;
+  /* Text-safe teracota: 4.8:1 on paper, 4.6:1 under ivory text (teracota itself is 3.9 / 3.7). */
+  --color-teracota-deep: #a3551f;
+  --color-royal-green: #143311;
+  --color-cream: #f3d278;
+  --color-bright-yellow: #ffefae;
+
+  /* Colors: palette swatches without a Figma variable name */
+  --color-earth: #5e5229;
+  --color-moss: #5e6b18;
+  --color-honey: #ffdb8e;
+  --color-bronze: #917231;
+
+  /* Colors: fills used across the web frames */
+  --color-ivory: #f0ece4; /* default light text */
+  --color-paper: #f1f1f1; /* light section background */
+  --color-umber: #765c01; /* map panel behind village maps */
+
+  /* Fonts: display = "against", body = Plus Jakarta Sans */
+  --font-display: var(--font-against), ui-serif, Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (desktop, 1512px frames) */
+  --text-h1: 112px;
+  --text-h1--line-height: normal;
+  --text-h2: 80px;
+  --text-h2--line-height: normal;
+  --text-subheader: 48px;
+  --text-subheader--line-height: normal;
+  --text-body: 32px;
+  --text-body--line-height: normal;
+  --text-button: 32px;
+  --text-button--line-height: normal;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Smooth scrolling is done by Lenis (src/components/SmoothScroll.tsx), not by CSS. */
+
+/* Thin scrollbar whose colors follow the section beside it; see ScrollbarTone.tsx.
+   The colors are registered so the change between sections fades instead of snapping. */
+@property --sb-thumb {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #b86226;
+}
+@property --sb-track {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f1f1f1;
+}
+html {
+  /* Only with a mouse: phones draw no colored scrollbar, and the fade costs a style pass a frame. */
+  @media (hover: hover) and (pointer: fine) {
+    transition:
+      --sb-thumb 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      --sb-track 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  --sb-thumb: var(--color-teracota);
+  --sb-track: var(--color-paper);
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) var(--sb-track);
+}
+/* scrollbar-color inherits; stopping it here keeps the fade from restyling the whole page. */
+body {
+  scrollbar-color: auto;
+}
+em {
+  font-family: var(--font-plus-jakarta-italic), var(--font-sans);
+}
+html[data-scrollbar="dark"] {
+  --sb-thumb: rgb(255 255 255 / 0.85);
+}
+
+/* Focus: a royal-green ring on an ivory halo, visible on light, orange and photo surfaces alike. */
+:focus-visible {
+  outline: 2px solid var(--color-royal-green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-ivory);
+}
+.leaflet-container:focus-visible {
+  outline-offset: -2px;
+}
+
+::selection {
+  background: var(--color-cream);
+  color: var(--color-royal-green);
+}
+
+/* Gradient-filled display text used by the section titles. */
+/* Outside text stroke: the stroke is painted first and the fill (or clipped gradient) on top,
+   so only the half outside the glyph shows and the letterform itself stays untouched.
+   --stroke-w is the stroke width as set in CSS (2px-4px). */
+@utility text-stroke {
+  -webkit-text-stroke-width: var(--stroke-w, 2px);
+  -webkit-text-stroke-color: var(--stroke-c, #fff);
+  paint-order: stroke fill;
+}
+
+@utility text-gradient-silver {
+  background-image: linear-gradient(to bottom, #ffffff 66.827%, #999999);
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-pearl {
+  background-image: linear-gradient(to bottom, #bdbab4 -17.558%, #f0ece4 -17.547%, #8f8f8f 68.359%);
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-forest {
+  background-image: linear-gradient(to bottom, #bdbab4 -17.558%, #f0ece4 -17.547%, #143311 68.359%);
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-plaque {
+  background-image: linear-gradient(to bottom, #ffffff 45.192%, #cccccc 50%, #999999 56.731%);
+  background-clip: text;
+  color: transparent;
+}
+
+/*
+ * Desktop design scale. Sections are composed on a 1512 x 982 stage (the Figma frame) and
+ * scaled so one section fills one laptop/desktop screen: --ds = min(width / 1512,
+ * max(height / 982, 0.7)), capped at 1.25. It is set by a small script in the root layout.
+ * --ds-lg / --ds-md are the same factor, but 1 below the breakpoint where stages are used.
+ *
+ * Section content is drawn a step smaller than the screen-filling scale (--dsc, 86% of --ds,
+ * never below 0.64 so body copy stays at about 16px) so every section keeps negative space
+ * around it. Interface chrome such as the navbar keeps the full --ds.
+ */
+:root {
+  --ds: 1;
+  --ds-lg: 1;
+  --ds-md: 1;
+  --dsc: max(0.64, calc(var(--ds) * 0.86));
+  --dsc-lg: 1;
+  --dsc-md: 1;
+  --dsw: 1; /* width-only factor, width / 1512 (set by the head script) */
+  --vh: 982; /* screen height in px, unitless (set by the head script) */
+  @media (min-width: 768px) {
+    --ds-md: var(--ds);
+    --dsc-md: var(--dsc);
+  }
+  @media (min-width: 1024px) {
+    --ds-lg: var(--ds);
+    --dsc-lg: var(--dsc);
+  }
+}
+/* Section stages (content scale). */
+@utility ds-zoom {
+  @media (min-width: 1024px) {
+    zoom: var(--dsc);
+  }
+}
+/* Width of the program pages: a tenth of the screen on each side, at every desktop size. */
+@utility program-gutter {
+  padding-inline: 24px;
+  @media (min-width: 768px) {
+    padding-inline: 48px;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 10%;
+  }
+}
+@utility ds-zoom-md {
+  @media (min-width: 768px) {
+    zoom: var(--dsc);
+  }
+}
+/* Fokus Desa: its village cards carry small figures, so the stage follows the screen width
+   (90%) instead of the content scale, up to what fits one screen below the navbar (117px * --ds)
+   with a little air. It stops shrinking at 0.68, where the smallest figure text is 12px. */
+@utility ds-zoom-fokus {
+  @media (min-width: 1280px) {
+    zoom: max(0.68, min(calc(var(--dsw) * 0.9), 1.15, calc((var(--vh) - 117 * var(--ds) - 24) / 800)));
+  }
+}
+/* Interface chrome (full scale). */
+@utility ds-zoom-ui {
+  @media (min-width: 1024px) {
+    zoom: var(--ds);
+  }
+}
+
+/* Navbar entrance: a plain slide down from above the screen. */
+@keyframes nav-enter {
+  from {
+    translate: 0 calc(-100% - 48px);
+  }
+}
+/*
+ * Entrance motion. Elements marked data-reveal start hidden only once the head script has
+ * added .reveal to <html> (never for reduced motion), and RevealObserver adds .is-in as they
+ * enter the screen. Kinds:
+ *   rise  headings: wipe up from a clip line while lifting
+ *   fade  copy and controls: short lift and fade
+ *   frame maps and photos: open from the centre
+ *   card  cards: lift with a slight scale
+ *   left / right  pieces arriving from a screen edge
+ * data-reveal-stagger on a parent staggers its marked children; --reveal-delay offsets one.
+ */
+[data-reveal] {
+  transition:
+    opacity calc(var(--reveal-time) * 0.85) var(--ease-reveal),
+    translate var(--reveal-time) var(--ease-reveal),
+    scale var(--reveal-time) var(--ease-reveal),
+    clip-path calc(var(--reveal-time) * 1.05) var(--ease-reveal);
+  transition-delay: calc(var(--reveal-delay, 0ms) * 1.4);
+}
+:root {
+  /* Unhurried on purpose: a soft start and a long settle. --reveal-time sets the pace of them all. */
+  --reveal-time: 1.9s;
+  --ease-reveal: cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+html.reveal [data-reveal]:not(.is-in) {
+  opacity: 0;
+}
+html.reveal [data-reveal="rise"]:not(.is-in) {
+  translate: 0 0.45em;
+  clip-path: inset(-50% -10% 100% -10%);
+}
+html.reveal [data-reveal="rise"] {
+  clip-path: inset(-50% -10% -50% -10%);
+}
+html.reveal [data-reveal="fade"]:not(.is-in) {
+  translate: 0 24px;
+}
+html.reveal [data-reveal="frame"]:not(.is-in) {
+  clip-path: inset(18% 22% 18% 22% round 16px);
+  scale: 1.04;
+}
+html.reveal [data-reveal="frame"] {
+  clip-path: inset(0 0 0 0 round 0);
+}
+html.reveal [data-reveal="card"]:not(.is-in) {
+  translate: 0 56px;
+  scale: 0.94;
+}
+html.reveal [data-reveal="left"]:not(.is-in) {
+  translate: -80px 0;
+}
+html.reveal [data-reveal="right"]:not(.is-in) {
+  translate: 80px 0;
+}
+
+/* Stagger, in CSS so the server HTML and the hydrated DOM agree: the nth marked child of a
+   [data-reveal-stagger] group waits n-1 steps. An inline --reveal-delay still wins. */
+[data-reveal-stagger] {
+  --stagger: 90ms;
+}
+[data-reveal-stagger="100"] { --stagger: 100ms; }
+[data-reveal-stagger="110"] { --stagger: 110ms; }
+[data-reveal-stagger="120"] { --stagger: 120ms; }
+[data-reveal-stagger="140"] { --stagger: 140ms; }
+[data-reveal-stagger] > [data-reveal]:nth-child(2) { --reveal-delay: calc(var(--stagger) * 1); }
+[data-reveal-stagger] > [data-reveal]:nth-child(3) { --reveal-delay: calc(var(--stagger) * 2); }
+[data-reveal-stagger] > [data-reveal]:nth-child(4) { --reveal-delay: calc(var(--stagger) * 3); }
+[data-reveal-stagger] > [data-reveal]:nth-child(5) { --reveal-delay: calc(var(--stagger) * 4); }
+[data-reveal-stagger] > [data-reveal]:nth-child(6) { --reveal-delay: calc(var(--stagger) * 5); }
+
+/* The hero is on screen at first paint: its entrance plays from CSS alone, without waiting
+   for JavaScript to hydrate, so the wordmark paints (and counts as LCP) as early as possible. */
+@keyframes reveal-enter {
+  from {
+    opacity: 0;
+    translate: var(--reveal-from, 0 24px);
+    scale: var(--reveal-scale, 1);
+  }
+}
+html.reveal #beranda [data-reveal] {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  transition: none;
+  animation: reveal-enter var(--reveal-time) var(--ease-reveal) var(--reveal-delay, 0ms) both;
+}
+#beranda [data-reveal="card"] { --reveal-from: 0 56px; --reveal-scale: 0.94; }
+#beranda [data-reveal="left"] { --reveal-from: -80px 0; }
+#beranda [data-reveal="right"] { --reveal-from: 80px 0; }
+
+/* Leaflet: keep the attribution readable but small, in brand type. */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+.map-pin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.map-pin__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-teracota);
+  border: 3px solid var(--color-ivory);
+  box-shadow: 0 2px 6px #00000066;
+  flex: none;
+}
+.map-pin__label {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-ivory);
+  background: var(--color-teracota-deep);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px #00000055;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.98;
+  }
+}
+
+/* Proker rings: one turn per 60s = 360 degrees a minute. */
+@keyframes ring-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Butterflies (ui/Butterfly.tsx). One cycle is a deep beat, a shallower one, then a short glide with the wings
+   open. rotateY folds the wing towards the viewer around its hinge; perspective gives it depth. */
+@keyframes wing-flap {
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(-4deg);
+  }
+  24% {
+    transform: perspective(900px) rotateY(-62deg);
+  }
+  42% {
+    transform: perspective(900px) rotateY(0deg);
+  }
+  60% {
+    transform: perspective(900px) rotateY(-44deg);
+  }
+  78% {
+    transform: perspective(900px) rotateY(2deg);
+  }
+}
+@keyframes butterfly-drift {
+  from {
+    transform: translateY(5px) rotate(-1.2deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(1.6deg);
+  }
+}
