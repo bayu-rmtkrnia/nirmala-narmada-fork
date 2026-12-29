@@ -213,6 +213,7 @@ html[data-scrollbar="dark"] {
  *   frame maps and photos: open from the centre
  *   card  cards: lift with a slight scale
  *   left / right  pieces arriving from a screen edge
+ *   bubble  soft background glows: swell up from small, slower than the rest
  * data-reveal-stagger on a parent staggers its marked children; --reveal-delay offsets one.
  */
 [data-reveal] {
@@ -252,6 +253,12 @@ html.reveal [data-reveal="card"]:not(.is-in) {
   translate: 0 56px;
   scale: 0.94;
 }
+[data-reveal="bubble"] {
+  --reveal-time: 3s;
+}
+html.reveal [data-reveal="bubble"]:not(.is-in) {
+  scale: 0.35;
+}
 html.reveal [data-reveal="left"]:not(.is-in) {
   translate: -80px 0;
 }
@@ -274,7 +281,7 @@ html.reveal [data-reveal="right"]:not(.is-in) {
 [data-reveal-stagger] > [data-reveal]:nth-child(5) { --reveal-delay: calc(var(--stagger) * 4); }
 [data-reveal-stagger] > [data-reveal]:nth-child(6) { --reveal-delay: calc(var(--stagger) * 5); }
 
-/* The hero is on screen at first paint: its entrance plays from CSS alone, without waiting
+/* The hero (#beranda, or data-reveal-now on another page) is on screen at first paint: its entrance plays from CSS alone, without waiting
    for JavaScript to hydrate, so the wordmark paints (and counts as LCP) as early as possible. */
 @keyframes reveal-enter {
   from {
@@ -283,16 +290,17 @@ html.reveal [data-reveal="right"]:not(.is-in) {
     scale: var(--reveal-scale, 1);
   }
 }
-html.reveal #beranda [data-reveal] {
+html.reveal :is(#beranda, [data-reveal-now]) [data-reveal] {
   opacity: 1;
   translate: none;
   scale: none;
   transition: none;
   animation: reveal-enter var(--reveal-time) var(--ease-reveal) var(--reveal-delay, 0ms) both;
 }
-#beranda [data-reveal="card"] { --reveal-from: 0 56px; --reveal-scale: 0.94; }
-#beranda [data-reveal="left"] { --reveal-from: -80px 0; }
-#beranda [data-reveal="right"] { --reveal-from: 80px 0; }
+:is(#beranda, [data-reveal-now]) [data-reveal="card"] { --reveal-from: 0 56px; --reveal-scale: 0.94; }
+:is(#beranda, [data-reveal-now]) [data-reveal="bubble"] { --reveal-from: 0 0; --reveal-scale: 0.35; }
+:is(#beranda, [data-reveal-now]) [data-reveal="left"] { --reveal-from: -80px 0; }
+:is(#beranda, [data-reveal-now]) [data-reveal="right"] { --reveal-from: 80px 0; }
 
 /* Leaflet: keep the attribution readable but small, in brand type. */
 .leaflet-container {
@@ -324,6 +332,34 @@ html.reveal #beranda [data-reveal] {
   padding: 2px 8px;
   border-radius: 9999px;
   box-shadow: 0 2px 6px #00000055;
+}
+
+/* Background glows drifting like bubbles (tentang/page.tsx): a slow wander, and a squeeze that
+   runs at another pace so the two never repeat together. */
+@keyframes bubble-float {
+  from {
+    transform: translate(-14px, 16px);
+  }
+  35% {
+    transform: translate(30px, -10px);
+  }
+  70% {
+    transform: translate(8px, -40px);
+  }
+  to {
+    transform: translate(44px, -22px);
+  }
+}
+@keyframes bubble-wobble {
+  from {
+    transform: scale(1.05, 0.96);
+  }
+  50% {
+    transform: scale(0.98, 1.04) rotate(3deg);
+  }
+  to {
+    transform: scale(1.06, 1.02) rotate(-3deg);
+  }
 }
 
 @keyframes menu-in {

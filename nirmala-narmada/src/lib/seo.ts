@@ -39,11 +39,12 @@ export const organizationJsonLd = {
 };
 
 export function breadcrumbJsonLd(cluster: Cluster, program?: { name: string; path: string }) {
-  const steps = [
-    { name: "Beranda", path: "/" },
-    { name: `Program Kerja ${cluster.name}`, path: clusterPath(cluster) },
-    ...(program ? [program] : []),
-  ];
+  return breadcrumbs([{ name: `Program Kerja ${cluster.name}`, path: clusterPath(cluster) }, ...(program ? [program] : [])]);
+}
+
+/** The path from the homepage to a page. */
+export function breadcrumbs(trail: { name: string; path: string }[]) {
+  const steps = [{ name: "Beranda", path: "/" }, ...trail];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { SiteMap } from "@/components/map/Map";
-import { places } from "@/lib/site";
+import { aboutPage, places } from "@/lib/site";
 import type { CSSProperties } from "react";
 
 // Figma: "About Section" (1050:1872).
@@ -33,7 +33,7 @@ export function About() {
             dan tumbuh bersama warganya. Kami ingin meninggalkan kebaikan yang terus mengalir.
           </p>
           <div data-reveal="fade" style={{ "--reveal-delay": "280ms" } as CSSProperties} className="mt-9 lg:ml-[27px]">
-            <Button href="#program">Tentang Kami</Button>
+            <Button href={aboutPage}>Tentang Kami</Button>
           </div>
         </div>
 

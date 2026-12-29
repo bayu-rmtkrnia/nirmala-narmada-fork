@@ -33,6 +33,7 @@ Success: a visitor gets in touch about a partnership, whether by WhatsApp ("Hubu
 - Interactive maps use Leaflet + OpenStreetMap. Village points are indicative; there are no official boundary polygons.
 - Program clusters: Saintek, Soshum, Agro, Medika. Each has a list page (`/program-kerja/<klaster>`) and one page per program: 31 in all, and the number can change at any time.
 - Program content lives in `src/lib/programs.ts`. A CMS (Sanity) was considered and postponed.
+- The about page (`/tentang`) introduces the team, the supervising lecturer and all members. Its wording and member data (`src/lib/team.ts`) come from the previous site.
 - The partnership page (`/partnership`) is linked from the homepage and footer but not built yet; until then the link shows the 404 page.
 - **Undecided, do not invent:**
   - the sponsor and partner list ("Sponsor Kami" stays empty until real sponsors are confirmed);

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-// The songket butterflies from Figma (1573:2020 and 1573:2153). Each file holds one wing, cut so
+// The songket butterflies from Figma (1573:2020, 1573:2153 and 1614:3544). Each file holds one wing, cut so
 // its left edge is the butterfly's centre line; the other wing is the same drawing mirrored.
 const wings = {
   teracota: { src: "/hero/butterfly-teracota-wing.svg", w: 214, h: 304 },
   green: { src: "/hero/butterfly-green-wing.svg", w: 151.122, h: 214.5 },
+  teal: { src: "/hero/butterfly-teal-wing.svg", w: 151.122, h: 214.5 },
 };
 
 type ButterflyProps = {
