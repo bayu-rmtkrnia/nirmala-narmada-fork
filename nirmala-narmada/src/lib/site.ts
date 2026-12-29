@@ -22,6 +22,8 @@ export const navLinks = [
   { label: "Partnership", href: "/#partnership" },
 ];
 
+export const aboutPage = "/tentang";
+
 // The partnership page (packages, benefits, steps). Not built yet: the homepage links ahead to it.
 export const partnershipPage = "/partnership";
 

@@ -3,16 +3,17 @@ import Image from "next/image";
 // "Nirmala Narmada" lettering from Figma: the "irmala" / "armada" text in the display font,
 // plus the flourished N, songket tiles and leaves as separate vectors. Coordinates are
 // relative to the composition's top-left, in the 1512px design.
-type Tone = "silver" | "white";
+type Tone = "silver" | "white" | "teracota";
 
 const parts = (tone: Tone) => `/wordmark/${tone}`;
 
 export function Wordmark({ tone = "silver", flat = false, className = "" }: { tone?: Tone; flat?: boolean; className?: string }) {
   const p = parts(tone);
-  const text =
-    tone === "silver"
-      ? "text-gradient-silver text-stroke [--stroke-w:2px] [--stroke-c:#fff]"
-      : "text-paper text-stroke [--stroke-w:2px] [--stroke-c:var(--color-paper)]";
+  const text = {
+    silver: "text-gradient-silver text-stroke [--stroke-w:2px] [--stroke-c:#fff]",
+    white: "text-paper text-stroke [--stroke-w:2px] [--stroke-c:var(--color-paper)]",
+    teracota: "text-teracota text-stroke [--stroke-w:2px] [--stroke-c:var(--color-teracota)]",
+  }[tone];
 
   return (
     <div
